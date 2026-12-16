@@ -1,7 +1,5 @@
-services:
-  - type: web
-    name: speedtest-flask
-    runtime: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+staticSites:
+  - name: speedtest
+    buildCommand: ""
+    staticPublishPath: .
     autoDeploy: true
