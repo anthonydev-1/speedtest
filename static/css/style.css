@@ -288,3 +288,58 @@ footer{border-color:#202d3a}
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Final neutral-black theme: no blue or navy surfaces. */
+:root{
+  color-scheme:dark!important;
+  --bg:#050607!important;
+  --panel:#101112!important;
+  --line:#292b2d!important;
+  --muted:#a0a3a5!important;
+  --text:#f3f4f2!important;
+  --green:#b8ef68!important;
+  --blue:#b8ef68!important;
+  accent-color:#b8ef68;
+}
+html,body{background:#050607!important;color:#f3f4f2!important}
+body{background:radial-gradient(ellipse at 50% -35%,#171a16 0%,#090a09 45%,#050607 78%)!important}
+a{color:#c5f18a}
+.topbar,.test-panel,.info-panel,.use-card,.stat-card,.result-details,.history-panel,
+.status-panel,.lower-grid>*,.device-grid>div,.latency-list>div,.result-metrics article,
+.service-row,.network-grid>div{
+  background:#101112!important;
+  border-color:#292b2d!important;
+  color:#f3f4f2!important;
+  box-shadow:none;
+}
+.test-panel{background:linear-gradient(145deg,#141615,#0d0e0e 75%)!important;border-radius:12px!important}
+.dial{background:#151716!important;border:1px solid #353936!important;border-radius:12px!important}
+.dial-number,.stat-value,.result-metrics strong,.history-head h2,.status-summary h2{color:#f4f5f2!important}
+.dial-label,.dial-unit,.dial-hint,.gauge-caption,.fine-print,.result-footnote,
+.stat-label,.result-label,.result-metrics small,.service-row small{color:#a5aaa4!important}
+.start-button{
+  min-width:220px!important;width:auto!important;height:auto!important;
+  padding:16px 28px!important;border-radius:7px!important;
+  background:#b8ef68!important;border:1px solid #b8ef68!important;
+  color:#10130b!important;box-shadow:none!important
+}
+.start-button:hover{background:#cdf59a!important;transform:translateY(-2px)}
+.again-button,.share-button,.network-refresh{
+  background:#191b19!important;color:#e9ece6!important;border:1px solid #393d38!important;border-radius:7px!important
+}
+.again-button:hover,.share-button:hover,.network-refresh:hover{background:#222620!important;border-color:#b8ef68!important;color:#d1f6a3!important}
+.site-nav a{color:#aeb2ac!important}
+.site-nav a.active,.site-nav a:hover,.brand span,.footer-brand span,.intro h1 span{color:#b8ef68!important}
+.network-status i,.result-label i,.status-indicator.good{background:#b8ef68!important}
+.progress-track,.progress-track i{background:#333733!important}
+.progress-track i.on{background:#b8ef68!important;box-shadow:0 0 10px #b8ef6855!important}
+.status-indicator.checking{background:#d4c477!important}
+.status-indicator.bad,.service-state.bad{background:#e17c76!important}
+.service-state.good{color:#b8ef68!important}
+input,select,textarea{background:#101112!important;color:#f3f4f2!important;border-color:#393d38!important}
+button:focus-visible,a:focus-visible{outline:2px solid #b8ef68!important;outline-offset:3px}
+footer{border-color:#292b2d!important;color:#a5aaa4!important}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
