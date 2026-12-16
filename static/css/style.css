@@ -418,3 +418,42 @@ button,input,select,textarea{font:inherit}
 .gauge-caption{letter-spacing:.1em}
 @media(max-width:760px){.network-privacy{max-width:100%!important}.info-panel{padding:18px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Impeccable pass: remove decorative labels and nested surface treatment */
+.stat-card{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:18px 14px!important;
+}
+.stats-grid{gap:0 18px!important}
+.stats-grid .stat-card:nth-child(odd){border-right:1px solid #292b2d!important}
+.stats-grid .stat-card:nth-child(n+3){border-top:1px solid #292b2d!important}
+.dial{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.latency-list{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.latency-list>div{
+  background:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.network-privacy{
+  max-width:64ch!important;
+  font-size:13px!important;
+  line-height:1.65!important;
+}
+footer,footer span,footer a{font-size:12px!important}
+#diallabel{font-size:12px!important;line-height:1.5!important}
+@media(max-width:520px){
+  .stats-grid{gap:0 10px!important}
+  .stats-grid .stat-card{padding:15px 9px!important}
+}
