@@ -1,5 +1,8 @@
-staticSites:
-  - name: speedtest
+
+services:
+  - type: web
+    name: speedtest
+    runtime: static
     buildCommand: ""
     staticPublishPath: .
-    autoDeploy: true
+    autoDeployTrigger: commit
