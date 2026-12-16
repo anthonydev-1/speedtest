@@ -95,6 +95,15 @@ function finishTest(results) {
   setGauge(download ?? upload, "YOUR RESULT", "Test complete");
   setPhase(4, "Test complete");
   status.textContent = "Your results are ready. Ratings below are estimates.";
+  const completedAt = new Date();
+  $("resultDetails").hidden = false;
+  $("resultDate").textContent = completedAt.toLocaleString();
+  $("resultProvider").textContent = $("networkProvider").textContent || "Not available";
+  $("resultLocation").textContent = $("networkLocation").textContent || "Not available";
+  $("resultDownload").textContent = download == null ? "—" : fmt(download);
+  $("resultUpload").textContent = upload == null ? "—" : fmt(upload);
+  $("resultPing").textContent = Number.isFinite(ping) ? fmt(ping, 0) : "—";
+  $("resultJitter").textContent = Number.isFinite(jitter) ? fmt(jitter) : "—";
   startButton.hidden = true;
   startButton.disabled = false;
   againButton.hidden = false;
@@ -122,6 +131,9 @@ function finishTest(results) {
     "Upload: " + (upload == null ? "—" : fmt(upload) + " Mbps"),
     "Ping: " + (Number.isFinite(ping) ? fmt(ping, 0) + " ms" : "—"),
     "Jitter: " + (Number.isFinite(jitter) ? fmt(jitter) + " ms" : "—"),
+    "Network: Cloudflare Speed Test",
+    "Provider: " + ($("networkProvider").textContent || "Not available"),
+    "Location: " + ($("networkLocation").textContent || "Not available"),
     window.location.href
   ].join("\n");
 }
@@ -131,6 +143,7 @@ async function runTest() {
   running = true;
   startButton.disabled = true;
   startButton.textContent = "Testing…";
+  $("resultDetails").hidden = true;
   againButton.hidden = true;
   shareButton.hidden = true;
 
@@ -186,7 +199,8 @@ function resetTest() {
   latestSummary = "";
   startButton.hidden = false;
   startButton.disabled = false;
-  startButton.textContent = "▶ Start test";
+  startButton.textContent = "GO";
+  $("resultDetails").hidden = true;
   againButton.hidden = true;
   shareButton.hidden = true;
 
