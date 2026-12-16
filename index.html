@@ -76,6 +76,25 @@
         <div class="status" id="status" role="status" aria-live="polite">Your test measures download, upload, ping and jitter.</div>
         <div class="progress-track" aria-label="Test progress"><i id="p1"></i><i id="p2"></i><i id="p3"></i><i id="p4"></i></div>
       </section>
+      <section class="result-details" id="resultDetails" aria-labelledby="resultTitle" hidden>
+        <div class="result-heading">
+          <div><div class="eyebrow">TEST REPORT</div><h2 id="resultTitle">Your results</h2></div>
+          <span class="result-complete"><i></i> Test complete</span>
+        </div>
+        <div class="result-meta">
+          <div><span>TEST DATE</span><b id="resultDate">—</b></div>
+          <div><span>NETWORK</span><b>Cloudflare Speed Test</b></div>
+          <div><span>PROVIDER</span><b id="resultProvider">—</b></div>
+          <div><span>LOCATION</span><b id="resultLocation">—</b></div>
+        </div>
+        <div class="result-metrics">
+          <article><span class="result-label"><i></i> DOWNLOAD</span><strong id="resultDownload">—</strong><small>Mbps</small></article>
+          <article><span class="result-label"><i class="result-up"></i> UPLOAD</span><strong id="resultUpload">—</strong><small>Mbps</small></article>
+          <article><span class="result-label"><i class="result-ping"></i> PING</span><strong id="resultPing">—</strong><small>ms</small></article>
+          <article><span class="result-label"><i class="result-jitter"></i> JITTER</span><strong id="resultJitter">—</strong><small>ms</small></article>
+        </div>
+        <div class="result-footnote">Results are measured from this browser to Cloudflare's test network. Your route to other websites, games and services may perform differently.</div>
+      </section>
 
       <section class="section-block">
         <div class="section-heading"><div><div class="eyebrow">REAL-WORLD CHECK</div><h2>What can your connection handle?</h2></div><p>Estimates based on your test results.</p></div>
