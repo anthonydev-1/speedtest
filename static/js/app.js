@@ -95,6 +95,8 @@ function finishTest(results) {
   setGauge(download ?? upload, "YOUR RESULT", "Test complete");
   setPhase(4, "Test complete");
   status.textContent = "Your results are ready. Ratings below are estimates.";
+  const ping = results.getUnloadedLatency();
+  const jitter = results.getUnloadedJitter();
   const completedAt = new Date();
   $("resultDetails").hidden = false;
   $("resultDate").textContent = completedAt.toLocaleString();
@@ -109,9 +111,6 @@ function finishTest(results) {
   againButton.hidden = false;
   shareButton.hidden = false;
   assessConnection(results);
-
-  const ping = results.getUnloadedLatency();
-  const jitter = results.getUnloadedJitter();
   try {
     const history = JSON.parse(localStorage.getItem("speedtest.history.v1") || "[]");
     history.unshift({
@@ -231,42 +230,121 @@ async function shareResults() {
   }
 }
 
-async function loadNetworkInformation() {
-  const status = $("networkLookupStatus");
-  try {
-    const response = await fetch("https://ipwho.is/?fields=success,message,ip,city,region,country,country_code,connection", {
-      headers: { Accept: "application/json" },
-      cache: "no-store"
+function setNetworkValue(id, value, fallback = "Not reported") {
+  const element = $(id);
+  if (element) element.textContent = value == null || value === "" ? fallback : String(value);
+}
+
+function detectBrowser() {
+  const ua = navigator.userAgent || "";
+  const brands = navigator.userAgentData?.brands || [];
+  const brand = brands.find((item) => !/Not.A.Brand/i.test(item.brand));
+  if (brand) return brand.brand + (brand.version ? " " + brand.version : "");
+  const match = ua.match(/(Edg|Chrome|Firefox|Version|OPR|Safari)\/([\d.]+)/);
+  if (!match) return "Browser details unavailable";
+  const name = match[1] === "Version" ? "Safari" : match[1] === "OPR" ? "Opera" : match[1];
+  return name + " " + match[2];
+}
+
+function detectOperatingSystem() {
+  const platform = navigator.userAgentData?.platform || navigator.platform || "";
+  const ua = navigator.userAgent || "";
+  if (/Windows/i.test(platform + ua)) return "Windows";
+  if (/Android/i.test(ua)) return "Android";
+  if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+  if (/Mac/i.test(platform + ua)) return "macOS";
+  if (/Linux/i.test(platform + ua)) return "Linux";
+  if (/CrOS/i.test(ua)) return "ChromeOS";
+  return platform || "Not reported";
+}
+
+function updateLocalDeviceDetails() {
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const deviceType = navigator.userAgentData?.mobile ? "Mobile" : /iPad|Tablet/i.test(navigator.userAgent) ? "Tablet" : "Desktop / unknown";
+  setNetworkValue("connectionType", connection?.type || "Browser does not expose this");
+  setNetworkValue("effectiveType", connection?.effectiveType || "Not supported");
+  setNetworkValue("saveData", connection ? (connection.saveData ? "On" : "Off") : "Not supported");
+  setNetworkValue("downlink", Number.isFinite(connection?.downlink) ? connection.downlink + " Mbps" : "Not supported");
+  setNetworkValue("deviceType", deviceType);
+  setNetworkValue("browserInfo", detectBrowser());
+  setNetworkValue("osInfo", detectOperatingSystem());
+  setNetworkValue("screenInfo", window.screen ? window.screen.width + " × " + window.screen.height : null);
+  setNetworkValue("languageInfo", navigator.language);
+  setNetworkValue("timezoneInfo", Intl.DateTimeFormat().resolvedOptions().timeZone);
+  setNetworkValue("coresInfo", navigator.hardwareConcurrency ? navigator.hardwareConcurrency + " logical cores" : null);
+  setNetworkValue("memoryInfo", Number.isFinite(navigator.deviceMemory) ? navigator.deviceMemory + " GB (approx.)" : "Not supported");
+  setNetworkValue("onlineInfo", navigator.onLine ? "Online" : "Offline");
+  if (connection) {
+    connection.addEventListener?.("change", () => {
+      setNetworkValue("effectiveType", connection.effectiveType || "Not supported");
+      setNetworkValue("downlink", Number.isFinite(connection.downlink) ? connection.downlink + " Mbps" : "Not supported");
+      setNetworkValue("saveData", connection.saveData ? "On" : "Off");
     });
+  }
+}
+
+async function loadNetworkInformation() {
+  const lookupStatus = $("networkLookupStatus");
+  const refreshButton = $("refreshNetwork");
+  if (refreshButton) {
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Checking…";
+  }
+  if (lookupStatus) lookupStatus.textContent = "Checking your public IP and network…";
+
+  try {
+    const response = await fetch(
+      "https://ipwho.is/?fields=success,message,ip,type,continent,continent_code,country,country_code,region,region_code,city,postal,latitude,longitude,timezone,connection,security",
+      { headers: { Accept: "application/json" }, cache: "no-store" }
+    );
     if (!response.ok) throw new Error("Network lookup returned " + response.status);
     const data = await response.json();
     if (!data.success) throw new Error(data.message || "Network lookup unavailable");
 
-    const connectionInfo = data.connection || {};
-    const provider = connectionInfo.isp || connectionInfo.org || connectionInfo.asn_org || "Not reported";
-    const place = [data.city, data.region].filter(Boolean).join(", ");
-    $("networkProvider").textContent = provider;
-    $("networkLocation").textContent = place || "Approximate location unavailable";
-    $("networkCountry").textContent = data.country || "Not reported";
-    $("networkType").textContent = connectionInfo.connection_type || "Not reported";
-    status.textContent = "Network details detected from your public IP.";
+    const network = data.connection || {};
+    const zone = data.timezone || {};
+    const security = data.security || {};
+    const location = [data.city, data.region, data.country].filter(Boolean).join(", ");
+    const coordinates = Number.isFinite(data.latitude) && Number.isFinite(data.longitude)
+      ? data.latitude.toFixed(3) + ", " + data.longitude.toFixed(3) : null;
+
+    setNetworkValue("networkIp", data.ip);
+    setNetworkValue("networkProvider", network.isp || network.org);
+    setNetworkValue("networkOrg", network.org);
+    setNetworkValue("networkAsn", network.asn ? "AS" + network.asn : null);
+    setNetworkValue("networkDomain", network.domain);
+    setNetworkValue("networkLocation", location, "Approximate location unavailable");
+    setNetworkValue("networkCountry", data.country);
+    setNetworkValue("networkContinent", data.continent);
+    setNetworkValue("networkPostal", data.postal);
+    setNetworkValue("networkType", network.connection_type);
+    setNetworkValue("networkTimezone", zone.id || zone.timezone);
+    setNetworkValue("networkCoordinates", coordinates, "Not available");
+    setNetworkValue("networkVpn", security.vpn === true ? "Detected" : security.vpn === false ? "Not detected" : "Not reported");
+    setNetworkValue("networkProxy", security.proxy === true ? "Detected" : security.proxy === false ? "Not detected" : "Not reported");
+    setNetworkValue("networkTor", security.tor === true ? "Detected" : security.tor === false ? "Not detected" : "Not reported");
+
+    if (lookupStatus) lookupStatus.textContent = "Network information updated.";
   } catch (error) {
     console.warn("Could not look up network information:", error);
-    $("networkProvider").textContent = "Unavailable";
-    $("networkLocation").textContent = "Unavailable";
-    $("networkCountry").textContent = "Unavailable";
-    $("networkType").textContent = "Unavailable";
-    status.textContent = "Network lookup failed. Your speed test can still run normally.";
+    for (const id of [
+      "networkIp", "networkProvider", "networkOrg", "networkAsn", "networkDomain",
+      "networkLocation", "networkCountry", "networkContinent", "networkPostal",
+      "networkType", "networkTimezone", "networkCoordinates", "networkVpn",
+      "networkProxy", "networkTor"
+    ]) setNetworkValue(id, "Unavailable");
+    if (lookupStatus) lookupStatus.textContent = "Lookup unavailable. Your speed test can still run.";
+  } finally {
+    if (refreshButton) {
+      refreshButton.disabled = false;
+      refreshButton.textContent = "Refresh details";
+    }
   }
 }
-
-const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-if (connection) {
-  $("connectionType").textContent = connection.type || "Browser-reported";
-  $("effectiveType").textContent = connection.effectiveType || "—";
-  $("saveData").textContent = connection.saveData ? "On" : "Off / unknown";
-  $("downlink").textContent = Number.isFinite(connection.downlink) ? connection.downlink + " Mbps" : "—";
-}
+updateLocalDeviceDetails();
+window.addEventListener("online", () => setNetworkValue("onlineInfo", "Online"));
+window.addEventListener("offline", () => setNetworkValue("onlineInfo", "Offline"));
+$("refreshNetwork")?.addEventListener("click", loadNetworkInformation);
 
 startButton.addEventListener("click", runTest);
 againButton.addEventListener("click", resetTest);
