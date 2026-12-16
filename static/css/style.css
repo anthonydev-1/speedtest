@@ -175,3 +175,16 @@ footer{border-color:#1d2a3b}
 .result-metrics small{font:10px 'DM Mono',monospace;color:#91a4bb;margin-left:6px}
 .result-footnote{font-size:10px;line-height:1.7;color:#91a4bb;margin-top:17px}
 @media(max-width:650px){.result-details{padding:18px 14px}.result-meta{grid-template-columns:1fr 1fr;row-gap:17px}.result-metrics{grid-template-columns:1fr 1fr}.result-heading{align-items:flex-start}}
+
+
+/* Expanded network and device diagnostics */
+.network-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.network-tools p{margin:0}
+.network-refresh{border:1px solid #38516d;background:#142237;color:#e5edf6;border-radius:4px;padding:9px 12px;font-size:10px;cursor:pointer}
+.network-refresh:hover{border-color:#35d6c3;color:#35d6c3}
+.network-refresh:disabled{opacity:.55;cursor:wait}
+.network-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.network-grid>div{min-width:0}
+.network-grid b{overflow-wrap:anywhere}
+@media(max-width:760px){.network-grid{grid-template-columns:1fr 1fr}.network-tools{justify-content:flex-start}}
+@media(max-width:420px){.network-grid{grid-template-columns:1fr}.network-tools{width:100%}.network-tools p{width:100%}}
