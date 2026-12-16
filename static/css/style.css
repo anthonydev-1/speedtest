@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
 :root{color-scheme:dark;--bg:#080b10;--panel:#10151d;--panel2:#131a24;--line:#232d3a;--muted:#8995a5;--text:#f3f6fa;--green:#c8f36a;--blue:#65b8ff;--purple:#b99aff}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 50% -20%,#172333 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
