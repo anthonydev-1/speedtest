@@ -285,6 +285,24 @@ function updateLocalDeviceDetails() {
   }
 }
 
+// Ghana mobile operator identification by public ASN.
+// This identifies the routed internet network, not the SIM installed in a device.
+function identifyNetworkProvider(countryCode, asnValue, isp, org) {
+  const asn = String(asnValue ?? "").trim().toUpperCase().replace(/^AS/, "");
+  if (String(countryCode || "").toUpperCase() === "GH") {
+    const ghanaNetworks = {
+      "30986": { name: "MTN Ghana", confidence: "ASN match" },
+      "29614": { name: "Telecel Ghana", confidence: "ASN match" },
+      "37030": { name: "AT Ghana", confidence: "ASN match" }
+    };
+    if (ghanaNetworks[asn]) return ghanaNetworks[asn];
+  }
+  const fallback = isp || org;
+  return fallback
+    ? { name: fallback, confidence: "Registered network name (not brand-confirmed)" }
+    : { name: "Not identified", confidence: "No provider information returned" };
+}
+
 async function loadNetworkInformation() {
   const lookupStatus = $("networkLookupStatus");
   const refreshButton = $("refreshNetwork");
@@ -311,9 +329,10 @@ async function loadNetworkInformation() {
       ? data.latitude.toFixed(3) + ", " + data.longitude.toFixed(3) : null;
 
     setNetworkValue("networkIp", data.ip);
-    setNetworkValue("networkProvider", network.isp || network.org);
-    setNetworkValue("networkOrg", network.org);
     const asn = network.asn == null ? "" : String(network.asn);
+    const provider = identifyNetworkProvider(data.country_code, asn, network.isp, network.org);
+    setNetworkValue("networkProvider", provider.name);
+    setNetworkValue("networkOrg", network.org);
     setNetworkValue("networkAsn", asn ? (asn.toUpperCase().startsWith("AS") ? asn : "AS" + asn) : null);
     setNetworkValue("networkDomain", network.domain);
     setNetworkValue("networkLocation", location, "Approximate location unavailable");
@@ -327,7 +346,9 @@ async function loadNetworkInformation() {
     setNetworkValue("networkProxy", security.proxy === true ? "Detected" : security.proxy === false ? "Not detected" : "Not reported");
     setNetworkValue("networkTor", security.tor === true ? "Detected" : security.tor === false ? "Not detected" : "Not reported");
 
-    if (lookupStatus) lookupStatus.textContent = "Network information updated.";
+    if (lookupStatus) lookupStatus.textContent = provider.confidence === "ASN match"
+      ? `Provider identified from Ghana network ASN (${asn.toUpperCase().startsWith("AS") ? asn : "AS" + asn}).`
+      : provider.confidence;
   } catch (error) {
     console.warn("Could not look up network information:", error);
     for (const id of [
