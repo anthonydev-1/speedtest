@@ -162,7 +162,9 @@
       const ping = results.getUnloadedLatency();
       if (down != null) $("downloadValue").textContent = format(down);
       if (up != null) $("uploadValue").textContent = format(up);
-      if (Number.isFinite(ping)) $("pingValue").textContent = format(ping, 0);\n      const jitter = results.getUnloadedJitter();\n      if (Number.isFinite(jitter)) $("jitterValue").textContent = format(jitter, 1);
+      if (Number.isFinite(ping)) $("pingValue").textContent = format(ping, 0);
+      const jitter = results.getUnloadedJitter();
+      if (Number.isFinite(jitter)) $("jitterValue").textContent = format(jitter, 1);
       const downPoints = results.getDownloadBandwidthPoints();
       const upPoints = results.getUploadBandwidthPoints();
       if (downPoints.length && !upPoints.length) setGauge(mbps(downPoints[downPoints.length - 1].bps), "Measuring download", "DOWNLOAD");
@@ -253,6 +255,7 @@
       $("downloadValue").textContent = "—";
       $("uploadValue").textContent = "—";
       $("pingValue").textContent = "—";
+      $("jitterValue").textContent = "—";
       stageIds.forEach(id => $(id).classList.remove("active"));
       $("testLabel").textContent = "READY WHEN YOU ARE";
       statusText.textContent = "Ready to measure your connection";
