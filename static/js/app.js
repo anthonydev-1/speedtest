@@ -200,7 +200,7 @@ function resetTest() {
   latestSummary = "";
   startButton.hidden = false;
   startButton.disabled = false;
-  startButton.textContent = "GO";
+  startButton.textContent = "Start Test";
   $("resultDetails").hidden = true;
   againButton.hidden = true;
   shareButton.hidden = true;
