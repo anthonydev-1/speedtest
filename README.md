@@ -1,43 +1,39 @@
-# Speedtest
+# speedtest.
 
-A responsive browser-based internet speed test built as a static site.
+A responsive browser-based internet performance test with a clean, Speedtest-inspired interface.
 
 ## Features
 
-- Download and upload throughput in Mbps
-- Idle latency (ping) and jitter from repeated measurements
-- Live progress and animated speed gauge
-- Responsive layout for desktop and mobile
+- Live download and upload bandwidth in Mbps
+- Idle ping and jitter measurements
+- Loaded latency while downloading and uploading
+- Live test progress and speed dial
+- Connection guidance for gaming, streaming, video calls and everyday browsing
+- Mobile-friendly layout
 - No account, API key, database, or custom backend required
 
 ## How it works
 
-The test uses Cloudflare's open-source `@cloudflare/speedtest` JavaScript engine. It sends latency, download, and upload measurements to Cloudflare's speed-test edge endpoints. The engine uses progressively larger transfers, reads browser Resource Timing data, and calculates bandwidth from measured transfer duration. The displayed ping and jitter are based on repeated latency samples.
+The site uses Cloudflare's open-source `@cloudflare/speedtest` browser engine. Measurements run from the visitor's browser to Cloudflare's edge network. The engine measures latency, download and upload throughput, plus latency while the connection is busy.
 
-This is a browser measurement against Cloudflare's network, not a guarantee of the speed to every website or server. Wi-Fi quality, device performance, browser extensions, network congestion, and server routing can affect results.
+The use-case labels are simple guidance based on measured speed, idle ping and jitter. They are not guarantees: actual performance also depends on the game or streaming service, Wi-Fi quality, device, network congestion and the route to the service. Packet loss is not currently measured by this project because Cloudflare's engine requires a separately configured TURN service for that measurement.
 
-**Privacy:** This project does not run its own analytics, account system, or results database. Measurement requests go directly from the visitor's browser to Cloudflare. Review [Cloudflare's speed-test information](https://speed.cloudflare.com/about) for details about its measurement data practices.
+**Privacy:** This project has no account system, analytics, or results database. Measurement requests go from the visitor's browser to Cloudflare. Review [Cloudflare's speed-test information](https://speed.cloudflare.com/about) for details about its measurement data practices.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve the folder with any static file server. The speed-test engine is imported from jsDelivr, so an internet connection is required.
+Open `index.html` in a modern browser, or serve the folder with any static file server. An internet connection is required to load the measurement engine from jsDelivr and run tests.
 
 ## Deploy on Render
 
-This repository includes a `render.yaml` Blueprint for a static site.
+The repository includes a `render.yaml` Blueprint for a static site.
 
-1. In Render, choose **New → Blueprint**.
-2. Connect `anthonydev-1/speedtest`.
-3. Render reads `render.yaml` and publishes the repository root.
-4. No build command or environment variables are needed.
-
-You can also create a **Static Site** manually with:
 - Build command: leave empty
 - Publish directory: `.`
+- No environment variables required
 
 ## Credits
 
 - [Cloudflare Speedtest engine](https://github.com/cloudflare/speedtest) (Apache-2.0)
 - [Cloudflare Speed Test methodology](https://speed.cloudflare.com/about)
-- [Ookla Speedtest methodology](https://ooklaserver.org/help/guides/how-does-speedtest-measure-my-network-speeds)
-- [Measurement Lab NDT7](https://github.com/m-lab/knowledgebase/blob/main/src/content/articles/test-ndt.md)
+- [Ookla Speedtest methodology](https://www.speedtest.net/about)
