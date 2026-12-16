@@ -3,96 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="Test your internet connection for gaming, streaming, video calls and everyday browsing.">
-  <title>speedtest. — Internet speed test</title>
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Check your internet speed, latency and connection quality for gaming, streaming and everyday use.">
+  <title>speedtest. — Internet performance test</title>
   <link rel="preconnect" href="https://speed.cloudflare.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="/static/css/style.css">
   <script type="module" src="/static/js/app.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#">speedtest<span>.</span></a>
-      <div class="header-right"><i class="dot"></i> INTERNET PERFORMANCE</div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="speedtest home">speedtest<span>.</span></a>
+      <div class="network-status"><i></i><span>NETWORK CHECK</span></div>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="eyebrow">Know your connection</div>
-        <h1>Is your internet fast enough?</h1>
-        <p>Check your speed, then see what your connection is good for.</p>
+      <section class="intro">
+        <div class="eyebrow">YOUR INTERNET, UNFILTERED</div>
+        <h1>How fast is your connection<span>?</span></h1>
+        <p>Run a quick test and see how your connection handles the things you do online.</p>
       </section>
 
-      <section class="testbox" aria-label="Internet speed test">
-        <div class="testtop">
-          <div class="small-label" id="phase">READY TO TEST</div>
-          <div class="server">Cloudflare edge network</div>
+      <section class="test-panel" aria-label="Internet speed test">
+        <div class="panel-head">
+          <div><span class="live-dot"></span><span id="phase">READY WHEN YOU ARE</span></div>
+          <div class="server-pill"><span class="server-icon">◎</span> Cloudflare network</div>
         </div>
 
-        <div class="testarea">
-          <div class="dialarea">
-            <div class="dial" id="dial">
-              <div class="dialin">
-                <div class="dialcaption" id="diallabel">DOWNLOAD</div>
-                <div class="dialnum" id="dialnum">—</div>
-                <div class="dialunit">Mbps</div>
-                <div class="dialhint" id="dialhint">Press start to begin</div>
+        <div class="test-layout">
+          <div class="gauge-column">
+            <div class="dial" id="dial" role="img" aria-label="Live speed measurement">
+              <div class="dial-inner">
+                <div class="dial-label" id="diallabel">DOWNLOAD</div>
+                <div class="dial-number" id="dialnum">—</div>
+                <div class="dial-unit">Mbps</div>
+                <div class="dial-hint" id="dialhint">Ready to measure</div>
               </div>
             </div>
+            <div class="gauge-caption">REAL-TIME SPEED</div>
           </div>
 
-          <div class="metrics">
-            <div class="metric"><div class="metrichead">↓ <b>Download</b></div><div class="metricval" id="down">—<span class="unit">Mbps</span></div></div>
-            <div class="metric"><div class="metrichead">↑ <b>Upload</b></div><div class="metricval" id="up">—<span class="unit">Mbps</span></div></div>
-            <div class="metric"><div class="metrichead">◷ <b>Ping</b></div><div class="metricval" id="ping">—<span class="unit">ms</span></div></div>
-            <div class="metric"><div class="metrichead">⌁ <b>Jitter</b></div><div class="metricval" id="jitter">—<span class="unit">ms</span></div></div>
+          <div class="stats-grid">
+            <article class="stat-card download-card">
+              <div class="stat-top"><span class="stat-symbol">↓</span><span>DOWNLOAD</span></div>
+              <div class="stat-value" id="down">—<small>Mbps</small></div>
+              <div class="stat-note">Getting data to your device</div>
+            </article>
+            <article class="stat-card upload-card">
+              <div class="stat-top"><span class="stat-symbol">↑</span><span>UPLOAD</span></div>
+              <div class="stat-value" id="up">—<small>Mbps</small></div>
+              <div class="stat-note">Sending data from your device</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-symbol ping-symbol">↔</span><span>PING</span></div>
+              <div class="stat-value" id="ping">—<small>ms</small></div>
+              <div class="stat-note">Your response time</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-symbol jitter-symbol">⌁</span><span>JITTER</span></div>
+              <div class="stat-value" id="jitter">—<small>ms</small></div>
+              <div class="stat-note">How stable your ping is</div>
+            </article>
           </div>
         </div>
 
-        <div class="actions">
-          <button class="primary" id="start">GO · Start test</button>
-          <button class="secondary" id="again" hidden>Test again</button>
+        <div class="action-row">
+          <button class="start-button" id="start" type="button"><span>▶</span> Start test</button>
+          <button class="again-button" id="again" type="button" hidden>↻ Test again</button>
+          <button class="share-button" id="share" type="button" hidden>Share results ↗</button>
         </div>
-        <div class="status" id="status" role="status" aria-live="polite">Your test will measure download, upload, ping and jitter.</div>
-        <div class="progress" aria-label="Test progress">
-          <i id="p1"></i><i id="p2"></i><i id="p3"></i><i id="p4"></i>
+        <div class="status" id="status" role="status" aria-live="polite">Your test measures download, upload, ping and jitter.</div>
+        <div class="progress-track" aria-label="Test progress"><i id="p1"></i><i id="p2"></i><i id="p3"></i><i id="p4"></i></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><div><div class="eyebrow">REAL-WORLD CHECK</div><h2>What can your connection handle?</h2></div><p>Estimates based on your test results.</p></div>
+        <div class="use-grid">
+          <article class="use-card"><div class="use-icon gaming-icon">⌘</div><div class="use-name">Gaming</div><div class="use-grade" id="gamingGrade">Run a test</div><p id="gamingDesc">Low ping and stable jitter help online games feel responsive.</p></article>
+          <article class="use-card"><div class="use-icon streaming-icon">▶</div><div class="use-name">Streaming</div><div class="use-grade" id="streamGrade">Run a test</div><p id="streamDesc">Download speed affects video quality and loading.</p></article>
+          <article class="use-card"><div class="use-icon calls-icon">◉</div><div class="use-name">Video calls</div><div class="use-grade" id="callGrade">Run a test</div><p id="callDesc">Upload, download and latency all matter for clear calls.</p></article>
+          <article class="use-card"><div class="use-icon web-icon">⌁</div><div class="use-name">Everyday use</div><div class="use-grade" id="webGrade">Run a test</div><p id="webDesc">Browsing, messaging, music and everyday apps.</p></article>
         </div>
       </section>
 
-      <div class="sectionhead">
-        <h2>What can your connection handle?</h2>
-        <p>Results are estimates, not guarantees.</p>
-      </div>
-
-      <section class="usecases">
-        <article class="usecard"><div class="useicon">🎮</div><div class="usetitle">Gaming</div><div class="usegrade" id="gamingGrade">Run a test</div><div class="usedesc" id="gamingDesc">Ping and jitter matter most for responsive online play.</div></article>
-        <article class="usecard"><div class="useicon">▶</div><div class="usetitle">Streaming</div><div class="usegrade" id="streamGrade">Run a test</div><div class="usedesc" id="streamDesc">Download speed helps video load smoothly, especially at high quality.</div></article>
-        <article class="usecard"><div class="useicon">◉</div><div class="usetitle">Video calls</div><div class="usegrade" id="callGrade">Run a test</div><div class="usedesc" id="callDesc">Stable upload, download and low delay help calls feel clearer.</div></article>
-        <article class="usecard"><div class="useicon">⌘</div><div class="usetitle">Everyday use</div><div class="usegrade" id="webGrade">Run a test</div><div class="usedesc" id="webDesc">Browsing, messaging, music and everyday apps.</div></article>
-      </section>
-
-      <section class="details">
-        <article class="detail">
-          <h3>Latency under load</h3>
-          <div class="latencyrows">
-            <div class="latencyitem"><span>Idle ping</span><b id="idleLatency">—</b></div>
-            <div class="latencyitem"><span>Download load</span><b id="downLatency">—</b></div>
-            <div class="latencyitem"><span>Upload load</span><b id="upLatency">—</b></div>
+      <section class="lower-grid">
+        <article class="info-panel">
+          <div class="eyebrow">LATENCY UNDER LOAD</div><h3>Does your connection stay responsive?</h3>
+          <div class="latency-list">
+            <div><span>Idle ping</span><b id="idleLatency">—</b></div>
+            <div><span>While downloading</span><b id="downLatency">—</b></div>
+            <div><span>While uploading</span><b id="upLatency">—</b></div>
           </div>
+          <p class="fine-print">Loaded latency shows how response time changes while your connection is busy.</p>
         </article>
-        <article class="detail">
-          <h3>Understanding your results</h3>
-          <p>Download is how quickly data reaches you. Upload is how quickly you send it. Ping is response time; lower is generally better. Jitter measures how much ping changes. High loaded latency can make a connection feel slower when other devices are busy.</p>
+        <article class="info-panel explain-panel">
+          <div class="eyebrow">UNDERSTANDING THE NUMBERS</div><h3>What do the results mean?</h3>
+          <p><b>Download</b> is how quickly data reaches you. <b>Upload</b> is how quickly you send it. <b>Ping</b> is response time, where lower is usually better. <b>Jitter</b> measures changes in ping over time.</p>
+          <p class="fine-print">Ratings are estimates, not guarantees. Wi-Fi quality, network congestion, device performance and the route to a game or service can all affect your experience.</p>
         </article>
       </section>
     </main>
 
-    <footer>
-      <span>Independent browser-based connection test.</span>
-      <span>Measurements powered by <a href="https://github.com/cloudflare/speedtest" target="_blank" rel="noreferrer">Cloudflare Speedtest</a>. Results are sent directly to Cloudflare's test network.</span>
-    </footer>
+    <footer><a class="footer-brand" href="#">speedtest<span>.</span></a><span>Measurements run in your browser and are powered by <a href="https://github.com/cloudflare/speedtest" target="_blank" rel="noreferrer">Cloudflare Speedtest</a>.</span></footer>
   </div>
 </body>
 </html>
