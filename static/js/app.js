@@ -3,20 +3,25 @@ import { createSpeedTest } from "./speedtest.js";
 const $ = (id) => document.getElementById(id);
 const startButton = $("start");
 const againButton = $("again");
+const shareButton = $("share");
 const status = $("status");
 let engine = null;
 let running = false;
+let latestSummary = "";
 
 const mbps = (value) => Number.isFinite(value) && value > 0 ? value / 1e6 : null;
 const fmt = (value, digits = 1) => Number.isFinite(value) ? value.toFixed(digits) : "—";
 
 function setMetric(id, value, unit, digits = 1) {
-  $(id).innerHTML = (value == null ? "—" : fmt(value, digits)) + '<span class="unit">' + unit + "</span>";
+  const element = $(id);
+  element.replaceChildren(document.createTextNode(value == null ? "—" : fmt(value, digits)));
+  const suffix = document.createElement("small");
+  suffix.textContent = unit;
+  element.append(suffix);
 }
 
 function setPhase(step, label) {
   $("phase").textContent = label.toUpperCase();
-  status.textContent = label;
   for (let i = 1; i <= 4; i += 1) $("p" + i).classList.toggle("on", i <= step);
 }
 
@@ -24,7 +29,8 @@ function setGauge(value, label = "DOWNLOAD", hint = "") {
   $("diallabel").textContent = label;
   $("dialnum").textContent = value == null ? "—" : fmt(value, value >= 100 ? 0 : 1);
   $("dialhint").textContent = hint;
-  $("dial").style.setProperty("--deg", Math.min(270, Math.max(0, (value || 0) / 500 * 270)) + "deg");
+  const degrees = Math.min(270, Math.max(0, (value || 0) / 500 * 270));
+  $("dial").style.setProperty("--deg", degrees + "deg");
 }
 
 function renderResults(results) {
@@ -47,9 +53,9 @@ function renderResults(results) {
   const downloadPoints = results.getDownloadBandwidthPoints();
   const uploadPoints = results.getUploadBandwidthPoints();
   if (downloadPoints.length && !uploadPoints.length) {
-    setGauge(mbps(downloadPoints[downloadPoints.length - 1].bps), "DOWNLOAD", "Measuring download speed");
+    setGauge(mbps(downloadPoints[downloadPoints.length - 1].bps), "DOWNLOAD", "Measuring download");
   } else if (uploadPoints.length) {
-    setGauge(mbps(uploadPoints[uploadPoints.length - 1].bps), "UPLOAD", "Measuring upload speed");
+    setGauge(mbps(uploadPoints[uploadPoints.length - 1].bps), "UPLOAD", "Measuring upload");
   }
 }
 
@@ -65,12 +71,13 @@ function assessConnection(results) {
 
   const gaming = Number.isFinite(ping) && Number.isFinite(jitter) && ping <= 40 && jitter <= 10
     ? "Great"
-    : Number.isFinite(ping) && ping <= 80 && jitter <= 20 ? "Good" : "Could struggle";
+    : Number.isFinite(ping) && Number.isFinite(jitter) && ping <= 80 && jitter <= 20
+      ? "Good" : "Could struggle";
 
   const cards = [
     ["gaming", gaming, "Low ping and steady jitter help keep controls responsive."],
-    ["stream", rate(download, 25, 8), "Based mainly on download speed; video quality and household usage also matter."],
-    ["call", rate(Math.min(download, upload), 10, 3), "Based on the slower of upload and download; call apps have different requirements."],
+    ["stream", rate(download, 25, 8), "Based mainly on download speed. Video quality and household usage also matter."],
+    ["call", rate(Math.min(download, upload), 10, 3), "Based on the slower of upload and download; apps have different requirements."],
     ["web", rate(download, 10, 3), "Based mainly on download speed for common everyday tasks."]
   ];
 
@@ -85,12 +92,25 @@ function finishTest(results) {
   renderResults(results);
   const download = mbps(results.getDownloadBandwidth());
   const upload = mbps(results.getUploadBandwidth());
-  setGauge(download ?? upload, "YOUR RESULT", download != null ? "Download speed" : "Test finished");
+  setGauge(download ?? upload, "YOUR RESULT", "Test complete");
   setPhase(4, "Test complete");
-  status.textContent = "Done. Check the connection ratings below.";
+  status.textContent = "Your results are ready. Ratings below are estimates.";
   startButton.hidden = true;
+  startButton.disabled = false;
   againButton.hidden = false;
+  shareButton.hidden = false;
   assessConnection(results);
+
+  const ping = results.getUnloadedLatency();
+  const jitter = results.getUnloadedJitter();
+  latestSummary = [
+    "My internet speed test results",
+    "Download: " + (download == null ? "—" : fmt(download) + " Mbps"),
+    "Upload: " + (upload == null ? "—" : fmt(upload) + " Mbps"),
+    "Ping: " + (Number.isFinite(ping) ? fmt(ping, 0) + " ms" : "—"),
+    "Jitter: " + (Number.isFinite(jitter) ? fmt(jitter) + " ms" : "—"),
+    window.location.href
+  ].join("\n");
 }
 
 async function runTest() {
@@ -99,6 +119,7 @@ async function runTest() {
   startButton.disabled = true;
   startButton.textContent = "Testing…";
   againButton.hidden = true;
+  shareButton.hidden = true;
 
   for (const id of ["down", "up", "ping", "jitter"]) {
     setMetric(id, null, id === "down" || id === "up" ? "Mbps" : "ms");
@@ -108,22 +129,33 @@ async function runTest() {
 
   setGauge(null, "GETTING READY", "Measuring your connection");
   setPhase(1, "Checking connection");
+  status.textContent = "Connecting to Cloudflare's edge network…";
 
   try {
     engine = await createSpeedTest({
       onProgress: (type, results) => {
-        if (type === "latency") setPhase(1, "Measuring ping");
-        if (type === "download") setPhase(2, "Testing download");
-        if (type === "upload") setPhase(3, "Testing upload");
+        if (!running) return;
+        if (type === "latency") {
+          setPhase(1, "Measuring ping");
+          status.textContent = "Checking response time and connection stability…";
+        }
+        if (type === "download") {
+          setPhase(2, "Testing download");
+          status.textContent = "Measuring how quickly data reaches your device…";
+        }
+        if (type === "upload") {
+          setPhase(3, "Testing upload");
+          status.textContent = "Measuring how quickly your device sends data…";
+        }
         renderResults(results);
       },
       onFinish: finishTest,
       onError: (error) => {
         console.warn("A measurement could not be completed:", error);
-        status.textContent = "A measurement could not be completed. The test may still continue.";
+        if (running) status.textContent = "One measurement failed. The test will continue if possible.";
       }
     });
-    engine.play();
+    if (running) engine.play();
   } catch (error) {
     console.error("Could not load the speed test engine:", error);
     running = false;
@@ -138,10 +170,12 @@ function resetTest() {
   if (engine && running) engine.pause();
   engine = null;
   running = false;
+  latestSummary = "";
   startButton.hidden = false;
   startButton.disabled = false;
-  startButton.textContent = "GO · Start test";
+  startButton.textContent = "▶ Start test";
   againButton.hidden = true;
+  shareButton.hidden = true;
 
   for (const id of ["down", "up", "ping", "jitter"]) {
     setMetric(id, null, id === "down" || id === "up" ? "Mbps" : "ms");
@@ -149,10 +183,27 @@ function resetTest() {
   for (const key of ["gaming", "stream", "call", "web"]) $(key + "Grade").textContent = "Run a test";
   for (const id of ["idleLatency", "downLatency", "upLatency"]) $(id).textContent = "—";
 
-  setGauge(null, "DOWNLOAD", "Press start to begin");
-  setPhase(0, "Ready to test");
-  status.textContent = "Your test will measure download, upload, ping and jitter.";
+  setGauge(null, "DOWNLOAD", "Ready to measure");
+  setPhase(0, "Ready when you are");
+  status.textContent = "Your test measures download, upload, ping and jitter.";
+}
+
+async function shareResults() {
+  if (!latestSummary) return;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "My speedtest results", text: latestSummary });
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(latestSummary);
+      status.textContent = "Results copied to your clipboard.";
+    } else {
+      status.textContent = "Sharing isn't available in this browser.";
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") status.textContent = "Couldn't share the results from this browser.";
+  }
 }
 
 startButton.addEventListener("click", runTest);
 againButton.addEventListener("click", resetTest);
+shareButton.addEventListener("click", shareResults);
