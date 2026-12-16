@@ -103,7 +103,7 @@ function finishTest(results) {
 
   const ping = results.getUnloadedLatency();
   const jitter = results.getUnloadedJitter();
-  latestSummary = [
+  try {\n    const history = JSON.parse(localStorage.getItem("speedtest.history.v1") || "[]");\n    history.unshift({date:new Date().toISOString(),download,upload,ping:Number.isFinite(ping)?ping:null,jitter:Number.isFinite(jitter)?jitter:null});\n    localStorage.setItem("speedtest.history.v1", JSON.stringify(history.slice(0,50)));\n  } catch (error) { console.warn("Could not save local test history:", error); }\n  latestSummary = [
     "My internet speed test results",
     "Download: " + (download == null ? "—" : fmt(download) + " Mbps"),
     "Upload: " + (upload == null ? "—" : fmt(upload) + " Mbps"),
@@ -204,6 +204,6 @@ async function shareResults() {
   }
 }
 
-startButton.addEventListener("click", runTest);
+const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;\nif (connection) {\n  $("connectionType").textContent = connection.type || "Browser-reported";\n  $("effectiveType").textContent = connection.effectiveType || "—";\n  $("saveData").textContent = connection.saveData ? "On" : "Off / unknown";\n  $("downlink").textContent = Number.isFinite(connection.downlink) ? connection.downlink + " Mbps" : "—";\n}\nstartButton.addEventListener("click", runTest);
 againButton.addEventListener("click", resetTest);
 shareButton.addEventListener("click", shareResults);

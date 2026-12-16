@@ -10,7 +10,7 @@ A responsive browser-based internet performance test with a live speed dial, con
 - Live test progress and animated speed dial
 - Gaming, streaming, video-call and everyday-use estimates
 - Share results using the browser's native share menu or clipboard
-- Responsive dark interface
+- Responsive dark interface\n- Browser-side service status page\n- Local test history with CSV export and clear controls\n- Browser connection information when supported
 - No account, API key, database, backend or build step required
 
 ## How it works
