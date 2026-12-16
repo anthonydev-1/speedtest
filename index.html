@@ -196,9 +196,11 @@
       $("downloadValue").textContent = "—";
       $("uploadValue").textContent = "—";
       $("pingValue").textContent = "—";
+      $("jitterValue").textContent = "—";
       setGauge(null, "Warming up your connection");
       setStage(0, "CHECKING LATENCY");
       try {
+        const { default: SpeedTest } = await import("https://cdn.jsdelivr.net/npm/@cloudflare/speedtest@1.13.1/+esm");
         engine = new SpeedTest({
           autoStart: false,
           measureDownloadLoadedLatency: true,
