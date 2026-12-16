@@ -83,7 +83,7 @@ async function run() {
 
   checkedAt.textContent = "Last checked: " + new Date().toLocaleString() + " · " + timing;
   button.disabled = false;
-  button.textContent = "↻ Test again";
+  button.textContent = "↻ Test Again";
 }
 
 $("refreshStatus").addEventListener("click", run);
