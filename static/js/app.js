@@ -289,20 +289,86 @@ function updateLocalDeviceDetails() {
 // This identifies the routed internet network, not the SIM installed in a device.
 function identifyNetworkProvider(countryCode, asnValue, isp, org) {
   const asn = String(asnValue ?? "").trim().toUpperCase().replace(/^AS/, "");
-  if (String(countryCode || "").toUpperCase() === "GH") {
+  const country = String(countryCode || "").toUpperCase();
+  const registeredNames = [isp, org].filter(Boolean).join(" ").toLowerCase();
+
+  // Strong country-specific ASN matches where the operator mapping is known.
+  if (country === "GH") {
     const ghanaNetworks = {
-      "30986": { name: "MTN Ghana", confidence: "ASN match" },
-      "29614": { name: "Telecel Ghana", confidence: "ASN match" },
-      "37030": { name: "AT Ghana", confidence: "ASN match" }
+      "30986": { name: "MTN Ghana", confidence: "Confirmed Ghana ASN match" },
+      "29614": { name: "Telecel Ghana", confidence: "Confirmed Ghana ASN match" },
+      "37030": { name: "AT Ghana", confidence: "Ghana ASN match" }
     };
     if (ghanaNetworks[asn]) return ghanaNetworks[asn];
   }
+
+  // International brand aliases. These are only used when the ISP/organisation
+  // returned by the IP database contains a recognisable operator name.
+  const globalProviders = [
+    ["Comcast", ["comcast", "xfinity"]],
+    ["Charter Spectrum", ["charter communications", "spectrum"]],
+    ["AT&T", ["at&t", "att services", "bellsouth"]],
+    ["Verizon", ["verizon"]],
+    ["T-Mobile", ["t-mobile", "tmobile"]],
+    ["Cox", ["cox communications"]],
+    ["Optimum", ["altice usa", "optimum"]],
+    ["Rogers", ["rogers communications"]],
+    ["Bell", ["bell canada", "bell mobility"]],
+    ["TELUS", ["telus"]],
+    ["BT", ["bt group", "british telecommunications"]],
+    ["EE", ["ee limited", "ee mobile"]],
+    ["Vodafone", ["vodafone"]],
+    ["Virgin Media", ["virgin media"]],
+    ["O2", ["telefonica uk", "o2 uk"]],
+    ["Three", ["three uk", "hutchison 3g"]],
+    ["Sky", ["sky broadband", "sky uk"]],
+    ["Deutsche Telekom", ["deutsche telekom", "telekom deutschland"]],
+    ["Orange", ["orange s.a", "orange france", "orange polska", "orange españa"]],
+    ["SFR", ["sfr"]],
+    ["Bouygues Telecom", ["bouygues telecom"]],
+    ["Free", ["free sas", "iliad"]],
+    ["Telefónica", ["telefonica", "movistar"]],
+    ["Claro", ["claro"]],
+    ["Vivo", ["telefonica brasil", "vivo brasil"]],
+    ["TIM", ["telecom italia", "tim brasil"]],
+    ["Airtel", ["bharti airtel", "airtel"]],
+    ["Jio", ["reliance jio", "jio"]],
+    ["BSNL", ["bharat sanchar nigam"]],
+    ["China Mobile", ["china mobile"]],
+    ["China Unicom", ["china unicom"]],
+    ["China Telecom", ["china telecom"]],
+    ["NTT", ["nippon telegraph", "ntt communications"]],
+    ["KDDI", ["kddi"]],
+    ["SoftBank", ["softbank"]],
+    ["Singtel", ["singtel"]],
+    ["StarHub", ["starhub"]],
+    ["Telstra", ["telstra"]],
+    ["Optus", ["singtel optus", "optus"]],
+    ["Spark", ["spark new zealand", "spark nz"]],
+    ["MTN", ["mtn group", "mtn nigeria", "mtn south africa", "mtn ghana"]],
+    ["Vodacom", ["vodacom"]],
+    ["Safaricom", ["safaricom"]],
+    ["Airtel Africa", ["airtel africa"]],
+    ["Maroc Telecom", ["maroc telecom"]],
+    ["Etisalat", ["etisalat"]],
+    ["du", ["emirates integrated telecommunications"]],
+    ["stc", ["saudi telecom", "stc saudi"]],
+    ["Zain", ["zain"]],
+    ["Ooredoo", ["ooredoo"]],
+    ["Telenor", ["telenor"]]
+  ];
+
+  for (const [brand, aliases] of globalProviders) {
+    if (aliases.some(alias => registeredNames.includes(alias))) {
+      return { name: brand, confidence: "Provider brand matched from ISP registry name" };
+    }
+  }
+
   const fallback = isp || org;
   return fallback
-    ? { name: fallback, confidence: "Registered network name (not brand-confirmed)" }
+    ? { name: fallback, confidence: "Registered network name (brand not confirmed)" }
     : { name: "Not identified", confidence: "No provider information returned" };
 }
-
 async function loadNetworkInformation() {
   const lookupStatus = $("networkLookupStatus");
   const refreshButton = $("refreshNetwork");
