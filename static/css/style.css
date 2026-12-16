@@ -188,3 +188,103 @@ footer{border-color:#1d2a3b}
 .network-grid b{overflow-wrap:anywhere}
 @media(max-width:760px){.network-grid{grid-template-columns:1fr 1fr}.network-tools{justify-content:flex-start}}
 @media(max-width:420px){.network-grid{grid-template-columns:1fr}.network-tools{width:100%}.network-tools p{width:100%}}
+
+
+/* Refined dark dashboard */
+:root{
+  color-scheme:dark;
+  --bg:#070a0f;
+  --panel:#101720;
+  --line:#253140;
+  --muted:#91a0b2;
+  --text:#f4f7fb;
+  --green:#55e0c1;
+  --blue:#6baeff;
+}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse at 50% -28%,#182536 0%,#0b111a 38%,#070a0f 72%);
+  color:var(--text);
+}
+.test-panel{
+  max-width:1040px;margin:0 auto;
+  padding:25px 28px 23px;
+  border:1px solid #263443;border-radius:16px;
+  background:linear-gradient(145deg,#121c28,#0c121b 72%);
+  box-shadow:0 24px 70px #0007;
+  animation:panel-enter .65s cubic-bezier(.2,.7,.2,1) both;
+}
+.test-panel:before{display:block;background:linear-gradient(90deg,transparent,#55e0c188,transparent)}
+.test-layout{grid-template-columns:minmax(230px,.8fr) minmax(360px,1.2fr);gap:30px;padding:28px 2% 25px}
+.dial{
+  width:100%;max-width:300px;height:190px;aspect-ratio:auto;
+  border-radius:13px;padding:0;filter:none;
+  background:linear-gradient(145deg,#172636,#0d1723);
+  border:1px solid #2b4052;transition:border-color .25s,background .25s;
+}
+.dial:before{display:none}
+.dial-inner{position:static;inset:auto;height:100%;padding:20px;justify-content:center}
+.dial-label{color:#9aafc4;font-size:10px;letter-spacing:2px}
+.dial-number{font-size:clamp(48px,6vw,66px);letter-spacing:-3px;margin:10px 0 3px;color:#f7fbff}
+.dial-unit{color:#8fa5ba}
+.dial-hint{margin-top:11px;color:#a7b6c7}
+.gauge-caption{color:#7890a7}
+.stats-grid{gap:12px}
+.stat-card{
+  min-height:132px;padding:18px;border-radius:11px;
+  background:linear-gradient(145deg,#121e2b,#0e1722);
+  border:1px solid #26394b;transition:transform .22s,border-color .22s,background .22s;
+}
+.stat-card:hover,.use-card:hover{transform:translateY(-3px);border-color:#3b596c}
+.stat-value{font-size:31px}
+.action-row{min-height:62px;margin:2px auto 0}
+.start-button{
+  width:auto;height:auto;min-width:220px;padding:17px 30px;
+  border:1px solid #55e0c1;border-radius:9px;
+  background:#55e0c1;color:#07130f;
+  font-size:14px;font-weight:750;letter-spacing:.15px;
+  box-shadow:0 8px 26px #55e0c122;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.start-button:hover{background:#78ecd2;transform:translateY(-2px);box-shadow:0 12px 32px #55e0c133}
+.start-button:disabled{background:#263c43;border-color:#3b625e;color:#a9c9c2;opacity:1}
+.again-button,.share-button,.network-refresh{
+  border-radius:8px;background:#14202c;border-color:#30465a;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.again-button:hover,.share-button:hover,.network-refresh:hover{border-color:#55e0c1;background:#182b36}
+.status{font-family:Arial,Helvetica,sans-serif;font-size:11px}
+.progress-track i{height:4px;border-radius:8px;transition:background .35s,box-shadow .35s}
+.progress-track i.on{box-shadow:0 0 12px #55e0c155}
+.section-block{animation:panel-enter .7s .08s both}
+.use-grid{gap:13px}
+.use-card,.info-panel,.result-details{
+  border-radius:11px;background:linear-gradient(145deg,#111b27,#0c131d);
+  border-color:#263747;transition:transform .22s,border-color .22s;
+}
+.use-card{animation:card-enter .55s both}
+.use-card:nth-child(2){animation-delay:.06s}.use-card:nth-child(3){animation-delay:.12s}.use-card:nth-child(4){animation-delay:.18s}
+.device-grid>div,.latency-list>div,.result-metrics article{
+  border-radius:8px;background:#0c1520;border-color:#263747;
+}
+.result-details{animation:result-enter .45s cubic-bezier(.2,.7,.2,1) both}
+.result-metrics article{transition:transform .2s,border-color .2s}
+.result-metrics article:hover{transform:translateY(-2px);border-color:#3c5b70}
+.service-row{transition:background .2s,padding .2s}
+.service-row:hover{background:#ffffff06;padding-left:10px;padding-right:10px}
+.status-indicator.checking{animation:status-pulse 1.3s ease-in-out infinite}
+.status-panel .action-row{margin-top:10px}
+footer{border-color:#202d3a}
+@keyframes panel-enter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes card-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes result-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes status-pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 #e9c46a44}50%{opacity:.55;box-shadow:0 0 0 7px #e9c46a00}}
+@media(max-width:760px){
+  .test-layout{grid-template-columns:1fr;gap:22px;padding:25px 0 22px}
+  .dial{max-width:100%;height:170px}
+  .start-button{min-width:210px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
