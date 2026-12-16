@@ -313,7 +313,8 @@ async function loadNetworkInformation() {
     setNetworkValue("networkIp", data.ip);
     setNetworkValue("networkProvider", network.isp || network.org);
     setNetworkValue("networkOrg", network.org);
-    setNetworkValue("networkAsn", network.asn ? "AS" + network.asn : null);
+    const asn = network.asn == null ? "" : String(network.asn);
+    setNetworkValue("networkAsn", asn ? (asn.toUpperCase().startsWith("AS") ? asn : "AS" + asn) : null);
     setNetworkValue("networkDomain", network.domain);
     setNetworkValue("networkLocation", location, "Approximate location unavailable");
     setNetworkValue("networkCountry", data.country);
