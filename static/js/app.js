@@ -217,6 +217,35 @@ async function shareResults() {
   }
 }
 
+async function loadNetworkInformation() {
+  const status = $("networkLookupStatus");
+  try {
+    const response = await fetch("https://ipwho.is/?fields=success,message,ip,city,region,country,country_code,connection", {
+      headers: { Accept: "application/json" },
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error("Network lookup returned " + response.status);
+    const data = await response.json();
+    if (!data.success) throw new Error(data.message || "Network lookup unavailable");
+
+    const connectionInfo = data.connection || {};
+    const provider = connectionInfo.isp || connectionInfo.org || connectionInfo.asn_org || "Not reported";
+    const place = [data.city, data.region].filter(Boolean).join(", ");
+    $("networkProvider").textContent = provider;
+    $("networkLocation").textContent = place || "Approximate location unavailable";
+    $("networkCountry").textContent = data.country || "Not reported";
+    $("networkType").textContent = connectionInfo.connection_type || "Not reported";
+    status.textContent = "Network details detected from your public IP.";
+  } catch (error) {
+    console.warn("Could not look up network information:", error);
+    $("networkProvider").textContent = "Unavailable";
+    $("networkLocation").textContent = "Unavailable";
+    $("networkCountry").textContent = "Unavailable";
+    $("networkType").textContent = "Unavailable";
+    status.textContent = "Network lookup failed. Your speed test can still run normally.";
+  }
+}
+
 const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
 if (connection) {
   $("connectionType").textContent = connection.type || "Browser-reported";
@@ -228,3 +257,5 @@ if (connection) {
 startButton.addEventListener("click", runTest);
 againButton.addEventListener("click", resetTest);
 shareButton.addEventListener("click", shareResults);
+
+loadNetworkInformation();
