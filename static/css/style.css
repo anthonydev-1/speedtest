@@ -155,3 +155,36 @@ footer{border-color:#1d2a3b}
  .test-panel{padding-top:12px}
  .panel-head{font-size:9px}
 }
+
+/* Detailed post-test report */
+.result-details{max-width:900px;margin:28px auto 0;padding:24px;background:#101b2b;border:1px solid #263b52;border-radius:5px}
+.result-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.result-heading h2{font-size:22px;letter-spacing:-.6px;margin:7px 0 0}
+.result-complete{display:flex;align-items:center;gap:8px;color:#35d6c3;font-size:11px}
+.result-complete i{width:7px;height:7px;border-radius:50%;background:#35d6c3;box-shadow:0 0 10px #35d6c377}
+.result-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 0 20px;border-bottom:1px solid #26364b}
+.result-meta>div{min-width:0}
+.result-meta span{display:block;font:9px 'DM Mono',monospace;letter-spacing:1px;color:#91a4bb}
+.result-meta b{display:block;font-size:12px;line-height:1.5;margin-top:8px;overflow-wrap:anywhere}
+.result-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:20px}
+.result-metrics article{padding:15px;background:#0b1727;border:1px solid #26364b;border-radius:4px}
+.result-label{display:flex;align-items:center;gap:8px;font:10px 'DM Mono',monospace;color:#b8c8da;letter-spacing:.7px}
+.result-label i{width:7px;height:7px;border-radius:50%;background:#35d6c3}
+.result-label .result-up{background:#4da3ff}.result-label .result-ping{background:#b99aff}.result-label .result-jitter{background:#f1c27b}
+.result-metrics strong{display:inline-block;font:26px 'DM Mono',monospace;margin-top:14px;letter-spacing:-1px}
+.result-metrics small{font:10px 'DM Mono',monospace;color:#91a4bb;margin-left:6px}
+.result-footnote{font-size:10px;line-height:1.7;color:#91a4bb;margin-top:17px}
+@media(max-width:650px){.result-details{padding:18px 14px}.result-meta{grid-template-columns:1fr 1fr;row-gap:17px}.result-metrics{grid-template-columns:1fr 1fr}.result-heading{align-items:flex-start}}
+
+
+/* Expanded network and device diagnostics */
+.network-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.network-tools p{margin:0}
+.network-refresh{border:1px solid #38516d;background:#142237;color:#e5edf6;border-radius:4px;padding:9px 12px;font-size:10px;cursor:pointer}
+.network-refresh:hover{border-color:#35d6c3;color:#35d6c3}
+.network-refresh:disabled{opacity:.55;cursor:wait}
+.network-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.network-grid>div{min-width:0}
+.network-grid b{overflow-wrap:anywhere}
+@media(max-width:760px){.network-grid{grid-template-columns:1fr 1fr}.network-tools{justify-content:flex-start}}
+@media(max-width:420px){.network-grid{grid-template-columns:1fr}.network-tools{width:100%}.network-tools p{width:100%}}
