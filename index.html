@@ -91,6 +91,19 @@
         <div class="section-heading"><div><div class="eyebrow">YOUR DEVICE</div><h2>Connection details</h2></div><p>Information provided by your browser.</p></div>
         <div class="device-grid"><div><span>Connection type</span><b id="connectionType">Not available</b></div><div><span>Effective type</span><b id="effectiveType">—</b></div><div><span>Data saver</span><b id="saveData">—</b></div><div><span>Estimated downlink</span><b id="downlink">—</b></div></div>
       </section>
+      <section class="section-block device-panel network-panel" aria-labelledby="networkInfoTitle">
+        <div class="section-heading">
+          <div><div class="eyebrow">PUBLIC NETWORK LOOKUP</div><h2 id="networkInfoTitle">Your network &amp; location</h2></div>
+          <p id="networkLookupStatus" role="status" aria-live="polite">Checking network information…</p>
+        </div>
+        <div class="device-grid network-grid">
+          <div><span>Internet provider</span><b id="networkProvider">Checking…</b></div>
+          <div><span>Approximate location</span><b id="networkLocation">Checking…</b></div>
+          <div><span>Country</span><b id="networkCountry">Checking…</b></div>
+          <div><span>Network type</span><b id="networkType">Checking…</b></div>
+        </div>
+        <p class="network-privacy">Location is estimated from your public IP address, not GPS, and may be inaccurate (especially on mobile networks or VPNs). This lookup sends your IP address to <a href="https://ipwho.is/" target="_blank" rel="noreferrer">ipwho.is</a>. Results are not saved by this website.</p>
+      </section>
       <section class="lower-grid">
         <article class="info-panel">
           <div class="eyebrow">LATENCY UNDER LOAD</div><h3>Does your connection stay responsive?</h3>
