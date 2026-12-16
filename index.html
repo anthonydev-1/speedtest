@@ -108,20 +108,45 @@
 
       <section class="section-block device-panel">
         <div class="section-heading"><div><div class="eyebrow">YOUR DEVICE</div><h2>Connection details</h2></div><p>Information provided by your browser.</p></div>
-        <div class="device-grid"><div><span>Connection type</span><b id="connectionType">Not available</b></div><div><span>Effective type</span><b id="effectiveType">—</b></div><div><span>Data saver</span><b id="saveData">—</b></div><div><span>Estimated downlink</span><b id="downlink">—</b></div></div>
+        <div class="device-grid">
+          <div><span>Device category</span><b id="deviceType">Checking…</b></div>
+          <div><span>Browser</span><b id="browserInfo">Checking…</b></div>
+          <div><span>Operating system</span><b id="osInfo">Checking…</b></div>
+          <div><span>Screen resolution</span><b id="screenInfo">Checking…</b></div>
+          <div><span>Browser connection</span><b id="connectionType">Checking…</b></div>
+          <div><span>Effective connection</span><b id="effectiveType">Checking…</b></div>
+          <div><span>Estimated downlink</span><b id="downlink">Checking…</b></div>
+          <div><span>Data saver</span><b id="saveData">Checking…</b></div>
+          <div><span>Language</span><b id="languageInfo">Checking…</b></div>
+          <div><span>Device timezone</span><b id="timezoneInfo">Checking…</b></div>
+          <div><span>Logical CPU cores</span><b id="coresInfo">Checking…</b></div>
+          <div><span>Device memory</span><b id="memoryInfo">Checking…</b></div>
+          <div><span>Browser online status</span><b id="onlineInfo">Checking…</b></div>
+        </div>
       </section>
       <section class="section-block device-panel network-panel" aria-labelledby="networkInfoTitle">
         <div class="section-heading">
           <div><div class="eyebrow">PUBLIC NETWORK LOOKUP</div><h2 id="networkInfoTitle">Your network &amp; location</h2></div>
-          <p id="networkLookupStatus" role="status" aria-live="polite">Checking network information…</p>
+          <div class="network-tools"><p id="networkLookupStatus" role="status" aria-live="polite">Checking network information…</p><button class="network-refresh" id="refreshNetwork" type="button">Refresh details</button></div>
         </div>
         <div class="device-grid network-grid">
-          <div><span>Internet provider</span><b id="networkProvider">Checking…</b></div>
+          <div><span>Public IP address</span><b id="networkIp">Checking…</b></div>
+          <div><span>Internet provider (ISP)</span><b id="networkProvider">Checking…</b></div>
+          <div><span>Network organisation</span><b id="networkOrg">Checking…</b></div>
+          <div><span>ASN</span><b id="networkAsn">Checking…</b></div>
+          <div><span>Provider domain</span><b id="networkDomain">Checking…</b></div>
+          <div><span>Connection category</span><b id="networkType">Checking…</b></div>
           <div><span>Approximate location</span><b id="networkLocation">Checking…</b></div>
           <div><span>Country</span><b id="networkCountry">Checking…</b></div>
-          <div><span>Network type</span><b id="networkType">Checking…</b></div>
+          <div><span>Continent</span><b id="networkContinent">Checking…</b></div>
+          <div><span>Postal code</span><b id="networkPostal">Checking…</b></div>
+          <div><span>IP timezone</span><b id="networkTimezone">Checking…</b></div>
+          <div><span>Approximate coordinates</span><b id="networkCoordinates">Checking…</b></div>
+          <div><span>VPN signal</span><b id="networkVpn">Checking…</b></div>
+          <div><span>Proxy signal</span><b id="networkProxy">Checking…</b></div>
+          <div><span>Tor signal</span><b id="networkTor">Checking…</b></div>
         </div>
-        <p class="network-privacy">Location is estimated from your public IP address, not GPS, and may be inaccurate (especially on mobile networks or VPNs). This lookup sends your IP address to <a href="https://ipwho.is/" target="_blank" rel="noreferrer">ipwho.is</a>. Results are not saved by this website.</p>
+        <p class="network-privacy">Network and location details are estimates based on your public IP, not GPS. VPN, proxy and Tor signals are not guaranteed to be accurate. This lookup sends your public IP address to <a href="https://ipwho.is/" target="_blank" rel="noreferrer">ipwho.is</a>. The website does not store these lookup details. Browser and device information above is read locally from your browser; some values may not be supported.</p>
       </section>
       <section class="lower-grid">
         <article class="info-panel">
