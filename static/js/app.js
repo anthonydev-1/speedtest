@@ -132,6 +132,8 @@ function finishTest(results) {
     "Jitter: " + (Number.isFinite(jitter) ? fmt(jitter) + " ms" : "—"),
     "Network: Cloudflare Speed Test",
     "Provider: " + ($("networkProvider").textContent || "Not available"),
+    "Public IP: " + ($("networkIp").textContent || "Not available"),
+    "ASN: " + ($("networkAsn").textContent || "Not available"),
     "Location: " + ($("networkLocation").textContent || "Not available"),
     window.location.href
   ].join("\n");
@@ -249,12 +251,12 @@ function detectBrowser() {
 function detectOperatingSystem() {
   const platform = navigator.userAgentData?.platform || navigator.platform || "";
   const ua = navigator.userAgent || "";
+  if (/CrOS/i.test(ua)) return "ChromeOS";
   if (/Windows/i.test(platform + ua)) return "Windows";
   if (/Android/i.test(ua)) return "Android";
   if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
   if (/Mac/i.test(platform + ua)) return "macOS";
   if (/Linux/i.test(platform + ua)) return "Linux";
-  if (/CrOS/i.test(ua)) return "ChromeOS";
   return platform || "Not reported";
 }
 
