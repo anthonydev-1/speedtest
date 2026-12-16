@@ -288,3 +288,44 @@ footer{border-color:#202d3a}
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Strict charcoal-black palette: remove blue/navy tones */
+:root{
+  --bg:#050607;
+  --panel:#101112;
+  --line:#292b2d;
+  --muted:#96999d;
+  --text:#f5f5f5;
+  --green:#b8ef68;
+  --blue:#b8ef68;
+  --purple:#b8ef68;
+}
+body{background:radial-gradient(ellipse at 50% -30%,#17191a 0%,#0a0b0c 42%,#050607 76%)}
+.test-panel{background:linear-gradient(145deg,#151718,#0c0d0e 75%);border-color:#303234}
+.panel-head{border-color:#292b2d}
+.server-pill,.again-button,.share-button,.network-refresh{
+  background:#17191a;border-color:#343638;color:#e8e8e8
+}
+.dial{background:linear-gradient(145deg,#1b1d1e,#101112);border-color:#343638}
+.stat-card,.use-card,.info-panel,.result-details{
+  background:linear-gradient(145deg,#151718,#0e0f10);
+  border-color:#303234
+}
+.stat-card:hover,.use-card:hover,.result-metrics article:hover{border-color:#62676a}
+.device-grid>div,.latency-list>div,.result-metrics article{
+  background:#0b0c0d;border-color:#292b2d
+}
+.site-nav a.active{background:#1a1c1d;color:#f5f5f5}
+.progress-track i{background:#303234}
+.network-refresh:hover,.again-button:hover,.share-button:hover{
+  background:#202324;border-color:#b8ef68;color:#b8ef68
+}
+.upload-card .stat-symbol,.ping-symbol,.jitter-symbol,
+.streaming-icon,.calls-icon,.web-icon{color:#b8ef68}
+.streaming-icon,.calls-icon,.web-icon{background:#b8ef6812}
+.gaming-icon{background:#b8ef6812;color:#b8ef68}
+.result-label .result-up,.result-label .result-ping,.result-label .result-jitter{background:#b8ef68}
+.start-button{background:#b8ef68;border-color:#b8ef68;color:#10120b}
+.start-button:hover{background:#c8f58a}
+.start-button:disabled{background:#30352c;border-color:#59614d;color:#b7c0a9}
